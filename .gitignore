@@ -1,0 +1,23 @@
+# Keys and secrets extracted from the official app: NEVER version them
+secrets.json
+# Mazda's decompiled code (proprietary, with embedded keys)
+decompiled/
+# Card data: licenses (lcf/vlf), card images, logs
+*.lcf
+*.vlf
+*.img
+*.img.json
+*.log
+# Downloads and temporary files
+*.part
+*.copying
+*.copiando
+.download_state.json
+.estado_download.json
+__pycache__/
+*.pyc
+
+# Packaging
+build/
+dist/
+*.egg-info/

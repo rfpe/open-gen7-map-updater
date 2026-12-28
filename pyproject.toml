@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-gen7-map-updater"
+dynamic = ["version"]
+description = "Unofficial map updater for Mazda Connect (7G) navigation SD cards, for Linux"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []                      # the standard library only (plus the 7z program and, for the window, Tk)
+keywords = ["mazda", "mazda-connect", "navigation", "map-update", "sd-card"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+gen7-map = "gen7map.cli:main"
+
+[project.gui-scripts]
+gen7-map-gui = "gen7map.gui:main"
+
+[tool.setuptools]
+packages = ["gen7map"]
+
+[tool.setuptools.dynamic]
+version = { attr = "gen7map.__version__" }
+
+[tool.setuptools.package-data]
+gen7map = ["icon.svg"]
